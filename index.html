@@ -1,0 +1,81 @@
+<html>
+  <head>
+    <title>My Blog</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="spacer">
+      <h1>Hello World!</h1>
+      <p>Welcome to the beginning of my blog.</p>
+      <p>This is where all of my successes and also failures will be kept.</p>
+      <p>
+        I have currently struggled quite a bit with this sort of code. I haven't
+        worked with HTML or CSS before but I am willing to learn.
+      </p>
+    </div>
+
+    <h2 class="fade-in">My Background</h2>
+    <div class="fade-in">
+      <div class="spacer">
+        <p>
+          I was formerly doing aeronautical engineering only a few months ago,
+          however I found I was getting bored of working on the Texan flightline
+          at Ohakea.
+        </p>
+        <p>
+          I have always had an interest in coding after high school as I used to
+          work on PICAXE microcontrollers. However the code for PICAXE was very
+          basic as all I had to do was add / change variables to make a
+          metronome work, for example.
+        </p>
+      </div>
+
+      <div class="spacer fade-in">
+        <h2>Sprint 1</h2>
+        <p>
+          I found sprint 1 to be challenging but that was to be expected. I also
+          tried to not use claude / any help in general to try and learn off of
+          my mistakes. I found that this helped me learn a lot more than if I
+          had used claude for example to write a majority of the code for me. A
+          funny thing that happened to me at the very beginning of sprint 1
+          while setting up my computer was that I had no virtualization so that
+          meant my windowns computer could not install linux / ubuntu on my
+          computer leading to me frantically trying to figure out how to turn on
+          virtualization in my bios.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // Fade-in observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible')
+          } else {
+            entry.target.classList.remove('visible')
+          }
+        })
+      })
+
+      document
+        .querySelectorAll('.fade-in')
+        .forEach((el) => observer.observe(el))
+
+      // Scroll background gradient
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY
+        const docHeight = document.body.scrollHeight - window.innerHeight
+        const scrollPercent = scrollTop / docHeight
+
+        const lightness = Math.round(255 - scrollPercent * 25)
+        const blue = 255
+        const red = Math.round(220 - scrollPercent * 25)
+        const green = Math.round(230 - scrollPercent * 25)
+
+        document.body.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`
+      })
+    </script>
+  </body>
+</html>
